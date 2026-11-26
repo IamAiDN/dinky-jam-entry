@@ -2,6 +2,7 @@
 
 [ext_resource type="Script" uid="uid://1cwxxikqj0ie" path="res://Scripts/player.gd" id="1_cvnsp"]
 [ext_resource type="Texture2D" uid="uid://dfjd8vidtl1rd" path="res://Asset/DinoSprites - vita.png" id="1_v0iea"]
+[ext_resource type="PackedScene" uid="uid://c2867syeyd1sw" path="res://Scenes/follower.tscn" id="2_6t5aa"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_pu2lt"]
 atlas = ExtResource("1_v0iea")
@@ -134,9 +135,11 @@ size = Vector2(19, 20)
 
 [node name="Player" type="CharacterBody2D" unique_id=1665649789]
 collision_layer = 16
+collision_mask = 3
 platform_floor_layers = 4294967041
 platform_wall_layers = 1
 script = ExtResource("1_cvnsp")
+follower_scene = ExtResource("2_6t5aa")
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=361106317]
 sprite_frames = SubResource("SpriteFrames_xn6a8")
@@ -146,13 +149,22 @@ animation = &"walk"
 position = Vector2(-0.5, 0)
 shape = SubResource("RectangleShape2D_gymyn")
 
-[node name="Hitbox" type="Area2D" parent="." unique_id=39863515]
+[node name="Hitbox" type="Area2D" parent="." unique_id=39863515 groups=["player"]]
 collision_layer = 16
+collision_mask = 3
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Hitbox" unique_id=990799021]
 position = Vector2(-0.5, 0)
 shape = SubResource("RectangleShape2D_pu2lt")
 debug_color = Color(0.95779234, 0.14700946, 0.37560144, 0.41960785)
+
+[node name="Suck_Area" type="Area2D" parent="." unique_id=1529382406]
+collision_layer = 16
+collision_mask = 2
+
+[node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="Suck_Area" unique_id=1466353184]
+scale = Vector2(1.3779762, 1)
+polygon = PackedVector2Array(1, 0, 43, -18, 43, 13)
 
 [node name="CoyoteTimer" type="Timer" parent="." unique_id=1685328932]
 wait_time = 0.1
@@ -204,3 +216,5 @@ hit_from_inside = true
 
 [node name="Camera2D" type="Camera2D" parent="." unique_id=2050431703]
 zoom = Vector2(2, 2)
+
+[node name="MouthPoint" type="Marker2D" parent="." unique_id=114783606]
