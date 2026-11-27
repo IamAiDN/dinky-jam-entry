@@ -1,7 +1,5 @@
 [gd_scene format=4 uid="uid://28g3p0pbp8km"]
 
-[ext_resource type="PackedScene" uid="uid://dlclaskksvl0f" path="res://Scenes/enemy_slime.tscn" id="1_8gbba"]
-[ext_resource type="PackedScene" uid="uid://bpo6d813imopg" path="res://Scenes/player.tscn" id="1_bo1nx"]
 [ext_resource type="Texture2D" uid="uid://d3omrsfmxu6j1" path="res://Asset/BasicTerrain.png" id="1_jjgbg"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_bo1nx"]
@@ -58,27 +56,6 @@ physics_layer_0/collision_mask = 16
 sources/0 = SubResource("TileSetAtlasSource_bo1nx")
 
 [node name="main" type="Node2D" unique_id=245791973]
-
-[node name="Enemy" parent="." unique_id=1034121473 instance=ExtResource("1_8gbba")]
-position = Vector2(250, -24)
-
-[node name="Enemy2" parent="." unique_id=1730496865 instance=ExtResource("1_8gbba")]
-position = Vector2(237, -24)
-
-[node name="Enemy4" parent="." unique_id=1654834318 instance=ExtResource("1_8gbba")]
-position = Vector2(224, -24)
-
-[node name="Enemy5" parent="." unique_id=465093383 instance=ExtResource("1_8gbba")]
-position = Vector2(211, -24)
-
-[node name="Enemy6" parent="." unique_id=578935878 instance=ExtResource("1_8gbba")]
-position = Vector2(196, -24)
-
-[node name="Enemy3" parent="." unique_id=567430978 instance=ExtResource("1_8gbba")]
-position = Vector2(265, -23)
-
-[node name="Player" parent="." unique_id=1665649789 instance=ExtResource("1_bo1nx")]
-position = Vector2(0, -21)
 
 [node name="Environment" type="Node" parent="." unique_id=2082388433]
 
