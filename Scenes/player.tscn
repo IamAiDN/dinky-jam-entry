@@ -2,6 +2,7 @@
 
 [ext_resource type="Script" uid="uid://og1fiexgjtbl" path="res://Scripts/player.gd" id="1_cvnsp"]
 [ext_resource type="Texture2D" uid="uid://dfjd8vidtl1rd" path="res://Asset/DinoSprites - vita.png" id="1_v0iea"]
+[ext_resource type="PackedScene" uid="uid://c2867syeyd1sw" path="res://Scenes/follower.tscn" id="2_6t5aa"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_cvnsp"]
 atlas = ExtResource("1_v0iea")
@@ -121,22 +122,51 @@ animations = [{
 radius = 6.0
 height = 16.0
 
-[node name="Player" type="CharacterBody2D" unique_id=345641648]
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_xn6a8"]
+radius = 8.0
+height = 22.0
+
+[node name="Player" type="CharacterBody2D" unique_id=345641648 groups=["player"]]
 collision_layer = 16
+collision_mask = 3
 slide_on_ceiling = false
 script = ExtResource("1_cvnsp")
+follower_scene = ExtResource("2_6t5aa")
+metadata/_edit_horizontal_guides_ = [18.0]
+
+[node name="Camera2D" type="Camera2D" parent="." unique_id=326163989]
+zoom = Vector2(2.5, 2.5)
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=662692109]
 sprite_frames = SubResource("SpriteFrames_xn6a8")
-animation = &"jump_down"
+animation = &"idle"
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1573848445]
 shape = SubResource("CapsuleShape2D_v0iea")
 
-[node name="JumpBufferTimer" type="Timer" parent="." unique_id=697370174]
+[node name="Timers" type="Node" parent="." unique_id=803738887]
+
+[node name="JumpBufferTimer" type="Timer" parent="Timers" unique_id=697370174]
 wait_time = 0.1
 one_shot = true
 
-[node name="CoyoteTime" type="Timer" parent="." unique_id=1887876754]
+[node name="CoyoteTime" type="Timer" parent="Timers" unique_id=1887876754]
 wait_time = 0.2
 one_shot = true
+
+[node name="SuckPivot" type="Node2D" parent="." unique_id=965748529]
+
+[node name="SuckArea" type="Area2D" parent="SuckPivot" unique_id=1253481239]
+collision_mask = 3
+
+[node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="SuckPivot/SuckArea" unique_id=1445170697]
+position = Vector2(2, 0)
+scale = Vector2(1.171875, 1)
+polygon = PackedVector2Array(-1, 0, 51, -20, 51, 20)
+
+[node name="MountPoint" type="Marker2D" parent="SuckPivot" unique_id=1975588571]
+
+[node name="HitBox" type="Area2D" parent="." unique_id=1227937498]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="HitBox" unique_id=271843754]
+shape = SubResource("CapsuleShape2D_xn6a8")

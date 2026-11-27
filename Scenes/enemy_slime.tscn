@@ -1,0 +1,67 @@
+[gd_scene format=3 uid="uid://ctm8y50rmvxhm"]
+
+[ext_resource type="Script" uid="uid://bp7a45g5fifgr" path="res://Scripts/enemy.gd" id="1_6vs72"]
+[ext_resource type="Texture2D" uid="uid://cpgufbj7tg8ch" path="res://Asset/free-sampler-sheet.png" id="1_15b1g"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_6vs72"]
+atlas = ExtResource("1_15b1g")
+region = Rect2(48, 32, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_u24v6"]
+atlas = ExtResource("1_15b1g")
+region = Rect2(64, 32, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ujbpm"]
+atlas = ExtResource("1_15b1g")
+region = Rect2(80, 32, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_wcc33"]
+atlas = ExtResource("1_15b1g")
+region = Rect2(96, 32, 16, 16)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_yqchj"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_6vs72")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_u24v6")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ujbpm")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_wcc33")
+}],
+"loop": 1,
+"name": &"idle",
+"speed": 10.0
+}]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_15b1g"]
+radius = 7.071068
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_xn6a8"]
+radius = 9.0
+
+[node name="enemy_slime" type="CharacterBody2D" unique_id=1979659642 groups=["enemy"]]
+collision_layer = 2
+collision_mask = 17
+script = ExtResource("1_6vs72")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1413312773]
+sprite_frames = SubResource("SpriteFrames_yqchj")
+animation = &"idle"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=929420151]
+position = Vector2(0, 3)
+shape = SubResource("CircleShape2D_15b1g")
+
+[node name="Area2D" type="Area2D" parent="." unique_id=2113046122]
+collision_layer = 2
+collision_mask = 17
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D" unique_id=1217304837]
+position = Vector2(0, 3)
+shape = SubResource("CircleShape2D_xn6a8")
