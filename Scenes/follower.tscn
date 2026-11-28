@@ -39,9 +39,19 @@ animations = [{
 "speed": 5.0
 }]
 
+[sub_resource type="CircleShape2D" id="CircleShape2D_xn6a8"]
+radius = 8.0
+
 [node name="Follower" type="Node2D" unique_id=1040263837 groups=["followers"]]
 script = ExtResource("1_opepj")
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1681865560]
 sprite_frames = SubResource("SpriteFrames_xn6a8")
 animation = &"idle"
+
+[node name="Area2D" type="Area2D" parent="." unique_id=519522355]
+collision_layer = 32
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D" unique_id=1677082243]
+position = Vector2(0, 3)
+shape = SubResource("CircleShape2D_xn6a8")

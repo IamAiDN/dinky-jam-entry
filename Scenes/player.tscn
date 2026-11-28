@@ -28,6 +28,18 @@ region = Rect2(312, 0, 24, 24)
 atlas = ExtResource("1_v0iea")
 region = Rect2(264, 0, 24, 24)
 
+[sub_resource type="AtlasTexture" id="AtlasTexture_7dp3o"]
+atlas = ExtResource("1_v0iea")
+region = Rect2(336, 0, 24, 24)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_h4iuc"]
+atlas = ExtResource("1_v0iea")
+region = Rect2(360, 0, 24, 24)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_fd4e3"]
+atlas = ExtResource("1_v0iea")
+region = Rect2(384, 0, 24, 24)
+
 [sub_resource type="AtlasTexture" id="AtlasTexture_v0iea"]
 atlas = ExtResource("1_v0iea")
 region = Rect2(96, 0, 24, 24)
@@ -93,6 +105,20 @@ animations = [{
 }, {
 "frames": [{
 "duration": 1.0,
+"texture": SubResource("AtlasTexture_7dp3o")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_h4iuc")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_fd4e3")
+}],
+"loop": 0,
+"name": &"take_damage",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
 "texture": SubResource("AtlasTexture_v0iea")
 }, {
 "duration": 1.0,
@@ -139,7 +165,7 @@ zoom = Vector2(2.5, 2.5)
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=662692109]
 sprite_frames = SubResource("SpriteFrames_xn6a8")
-animation = &"idle"
+animation = &"take_damage"
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1573848445]
 shape = SubResource("CapsuleShape2D_v0iea")
@@ -167,6 +193,10 @@ polygon = PackedVector2Array(-1, 0, 51, -20, 51, 20)
 [node name="MountPoint" type="Marker2D" parent="SuckPivot" unique_id=1975588571]
 
 [node name="HitBox" type="Area2D" parent="." unique_id=1227937498]
+collision_layer = 16
+collision_mask = 3
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="HitBox" unique_id=271843754]
 shape = SubResource("CapsuleShape2D_xn6a8")
+
+[connection signal="area_entered" from="HitBox" to="." method="_on_hit_box_area_entered"]

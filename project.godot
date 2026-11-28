@@ -26,6 +26,8 @@ window/stretch/mode="canvas_items"
 enemy=""
 player=""
 followers=""
+cages=""
+now_bullets=""
 
 [input]
 
@@ -60,6 +62,7 @@ fire_attack={
 2d_physics/layer_1="Environment"
 2d_physics/layer_2="Enemy"
 2d_physics/layer_5="Player"
+2d_physics/layer_6="Followers"
 
 [physics]
 

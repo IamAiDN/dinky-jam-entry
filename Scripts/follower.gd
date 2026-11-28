@@ -82,7 +82,6 @@ func _physics_process(delta: float) -> void:
 		_smooth_pos = _smooth_pos.lerp(target_pos, weight)
 
 	global_position = _smooth_pos.round()
-	print("Line 77 Ran")
 
 	if _anim != null:
 		_anim.flip_h = facing_dir < 0

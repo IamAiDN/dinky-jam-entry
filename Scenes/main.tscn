@@ -5,6 +5,7 @@
 [ext_resource type="Script" uid="uid://dykr7t2otx8xc" path="res://Scripts/level_manager.gd" id="1_kry3j"]
 [ext_resource type="PackedScene" uid="uid://ctm8y50rmvxhm" path="res://Scenes/enemy_slime.tscn" id="3_8gbba"]
 [ext_resource type="PackedScene" uid="uid://3yb4d870h2w0" path="res://Scenes/crosshair.tscn" id="3_21xkr"]
+[ext_resource type="PackedScene" uid="uid://bfbh8f5t43o0s" path="res://Scenes/cage.tscn" id="6_21xkr"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_bo1nx"]
 texture = ExtResource("1_jjgbg")
@@ -88,3 +89,9 @@ position = Vector2(-34, -13)
 
 [node name="enemy_slime2" parent="." unique_id=1855840296 instance=ExtResource("3_8gbba")]
 position = Vector2(228, -31)
+
+[node name="enemy_slime4" parent="." unique_id=473059828 instance=ExtResource("3_8gbba")]
+position = Vector2(278, -29)
+
+[node name="Cage" parent="." unique_id=974964046 groups=["now_bullets"] instance=ExtResource("6_21xkr")]
+position = Vector2(152, -104)
