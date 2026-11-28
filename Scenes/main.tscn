@@ -2,7 +2,9 @@
 
 [ext_resource type="PackedScene" uid="uid://bpo6d813imopg" path="res://Scenes/player.tscn" id="1_bo1nx"]
 [ext_resource type="Texture2D" uid="uid://d3omrsfmxu6j1" path="res://Asset/BasicTerrain.png" id="1_jjgbg"]
+[ext_resource type="Script" uid="uid://dykr7t2otx8xc" path="res://Scripts/level_manager.gd" id="1_kry3j"]
 [ext_resource type="PackedScene" uid="uid://ctm8y50rmvxhm" path="res://Scenes/enemy_slime.tscn" id="3_8gbba"]
+[ext_resource type="PackedScene" uid="uid://3yb4d870h2w0" path="res://Scenes/crosshair.tscn" id="3_21xkr"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_bo1nx"]
 texture = ExtResource("1_jjgbg")
@@ -59,14 +61,24 @@ sources/0 = SubResource("TileSetAtlasSource_bo1nx")
 
 [node name="main" type="Node2D" unique_id=245791973]
 
-[node name="Player" parent="." unique_id=345641648 instance=ExtResource("1_bo1nx")]
-position = Vector2(0, -14)
+[node name="Managers" type="Node" parent="." unique_id=1518156097]
+
+[node name="level_manager" type="Node" parent="Managers" unique_id=666537863]
+script = ExtResource("1_kry3j")
 
 [node name="Environment" type="Node" parent="." unique_id=2082388433]
 
 [node name="Ground" type="TileMapLayer" parent="Environment" unique_id=2067537259]
 tile_map_data = PackedByteArray("AAD9/wAAAAADAAEAAAD+/wAAAAAGAAEAAAD//wAAAAAGAAEAAAAAAAAAAAAGAAEAAAABAAAAAAAGAAEAAAACAAAAAAAEAAEAAAACAAMAAAACAAIAAAABAAMAAAABAAIAAAAAAAMAAAABAAIAAAD//wMAAAABAAIAAAD+/wMAAAABAAIAAAD9/wMAAAAAAAIAAAD9/wIAAAAAAAEAAAD9/wEAAAAAAAEAAAD+/wEAAAABAAEAAAD+/wIAAAABAAEAAAD//wIAAAABAAEAAAAAAAIAAAABAAEAAAABAAIAAAABAAEAAAACAAIAAAACAAEAAAACAAEAAAACAAEAAAABAAEAAAABAAEAAAAAAAEAAAABAAEAAAD//wEAAAABAAEAAAAIAAMAAAAAAAIAAAAIAAIAAAAAAAEAAAAIAAEAAAAAAAEAAAAIAAAAAAAAAAEAAAAIAP//AAADAAAAAAAJAP//AAAGAAEAAAAKAP//AAAGAAEAAAALAP//AAAGAAEAAAAMAP//AAAGAAEAAAANAP//AAAGAAEAAAAOAP//AAAGAAEAAAAPAP//AAAGAAEAAAAQAP//AAAGAAEAAAARAP//AAAEAAAAAAARAAAAAAACAAEAAAARAAEAAAACAAEAAAARAAIAAAACAAEAAAARAAMAAAACAAIAAAAQAAMAAAABAAIAAAAPAAMAAAABAAIAAAAOAAMAAAABAAIAAAANAAMAAAABAAIAAAAMAAMAAAABAAIAAAALAAMAAAABAAIAAAAJAAMAAAABAAIAAAAKAAMAAAABAAIAAAAJAAEAAAABAAEAAAAKAAEAAAABAAEAAAALAAEAAAABAAEAAAAMAAEAAAABAAEAAAANAAEAAAABAAEAAAAOAAEAAAABAAEAAAAPAAEAAAABAAEAAAAQAAEAAAABAAEAAAAQAAAAAAABAAEAAAAPAAAAAAABAAEAAAAOAAAAAAABAAEAAAANAAAAAAABAAEAAAAMAAAAAAABAAEAAAALAAAAAAABAAEAAAAKAAAAAAABAAEAAAAJAAAAAAABAAEAAAAJAAIAAAABAAEAAAAKAAIAAAABAAEAAAALAAIAAAABAAEAAAAMAAIAAAABAAEAAAANAAIAAAABAAEAAAAOAAIAAAABAAEAAAAPAAIAAAABAAEAAAAQAAIAAAABAAEAAAADAAEAAAAGAAIAAAAEAAAAAAAGAAIAAAAFAAAAAAAGAAIAAAAGAAAAAAAGAAIAAAAHAP//AAAGAAIAAAA=")
 tile_set = SubResource("TileSet_xn6a8")
+
+[node name="UI Stuff" type="Node" parent="." unique_id=880129236]
+
+[node name="Crosshair" parent="UI Stuff" unique_id=391948225 instance=ExtResource("3_21xkr")]
+z_index = 1
+
+[node name="Player" parent="." unique_id=345641648 instance=ExtResource("1_bo1nx")]
+position = Vector2(0, -14)
 
 [node name="enemy_slime" parent="." unique_id=1979659642 instance=ExtResource("3_8gbba")]
 position = Vector2(177, -32)

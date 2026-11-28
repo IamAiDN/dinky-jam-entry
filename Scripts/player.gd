@@ -19,6 +19,7 @@ enum State { IDLE, WALKING, JUMP, DOWN }
 
 var current_state: State = State.IDLE
 var current_follower_count: int = 0
+var followers: Array[Node2D] = []
 var facing_dir: float = 1.0
 
 func _physics_process(delta: float) -> void:
@@ -34,7 +35,22 @@ func _physics_process(delta: float) -> void:
 func _get_input() -> void:
 	if Input.is_action_just_pressed("jump"):
 		jump_buffer_timer.start()
-
+	
+	if Input.is_action_just_pressed("fire_attack"):
+		if followers.size() <= 0:
+			print("Uh oh out of ammo")
+		else:
+			print("Player is firing")
+			var current_shot = followers.pop_back()
+			current_shot.have_i_been_shot = true
+			var arrow = current_shot.get_global_mouse_position() - current_shot.global_position
+			var direction = arrow.normalized()
+			current_shot.velocity = direction * current_shot.firing_speed
+			print(current_shot.firing_speed)
+			print(current_shot.velocity)
+			#current_shot.global_position = current_shot.get_global_mouse_position()
+			print("Current folower count: ", followers.size(), " + " , "Current shot: ", current_shot)
+		
 	var direction: float = Input.get_axis("move_left", "move_right")
 
 	if direction != 0.0:
@@ -100,14 +116,16 @@ func suck_enemies(delta: float) -> void:
 			body.global_position = body.global_position.move_toward(mount_point.global_position, suck_speed * delta)
 			body.scale = body.scale.lerp(Vector2.ZERO, 1.0 * delta)
 			if body.global_position.distance_to(mount_point.global_position) <= 15.0:
-				current_follower_count += 1
 				generate_followers()
 				body.queue_free()
 
 func generate_followers() -> void:
 	if follower_scene == null:
 		return
+		
 	var follower: Node2D = follower_scene.instantiate()
+	followers.append(follower)
 	get_parent().add_child(follower)
 	var behind_offset: Vector2 = Vector2(-20.0 * facing_dir, 0.0)
 	follower.global_position = global_position + behind_offset
+	print("Current Length of followers array is: ", followers.size())

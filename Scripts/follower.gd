@@ -8,11 +8,14 @@ extends Node2D
 @export var stop_deadzone: float = 1.5 # Stops tiny 1px jitter near target
 @export var hue_step: float = 0.06 # Noticeable hue shift per follower
 @export var brightness_step: float = -0.12 # Slight brightness difference per follower
+@export var firing_speed: float = 300.0
 
 var facing_dir: int = -1
 var _last_player_x: float
 var _resolved_index: int = 1
 var _smooth_pos: Vector2
+var have_i_been_shot: bool = false
+var velocity: Vector2 = Vector2(100, 0)
 
 @onready var _anim: AnimatedSprite2D = get_node_or_null("AnimatedSprite2D")
 
@@ -52,6 +55,10 @@ func _apply_color_variation() -> void:
 func _physics_process(delta: float) -> void:
 	if not is_instance_valid(player):
 		return
+		
+	if have_i_been_shot == true:
+		global_position += velocity * delta
+		return
 
 	if queue_index <= 0:
 		var new_index: int = _get_queue_index()
@@ -75,6 +82,7 @@ func _physics_process(delta: float) -> void:
 		_smooth_pos = _smooth_pos.lerp(target_pos, weight)
 
 	global_position = _smooth_pos.round()
+	print("Line 77 Ran")
 
 	if _anim != null:
 		_anim.flip_h = facing_dir < 0

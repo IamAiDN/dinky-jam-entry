@@ -1,0 +1,7 @@
+[gd_scene format=3 uid="uid://3yb4d870h2w0"]
+
+[ext_resource type="Texture2D" uid="uid://cf2rcq1lkm82m" path="res://Asset/crosshair006.png" id="1_aqujx"]
+
+[node name="Crosshair" type="Sprite2D" unique_id=391948225]
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("1_aqujx")
