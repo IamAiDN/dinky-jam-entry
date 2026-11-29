@@ -8,6 +8,7 @@ signal lilguys_freed_changed(new_count: int)
 @onready var exit_area = $"../../exit_door/Area2D/CollisionShape2D"
 
 @export var total_lilguys_in_level: int
+@export var kill_plane: Node2D
 
 var lilguys_freed_count: int = 0
 
@@ -23,6 +24,10 @@ func _ready() -> void:
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(delta: float) -> void:
 	crosshair.global_position = crosshair.get_global_mouse_position()
+	
+	if player.global_position.y >= kill_plane.global_position.y:
+		get_tree().call_deferred("reload_current_scene")
+	
 	
 func lilguys_freed_from_cages(amount: int = 1) -> void:
 	lilguys_freed_count += amount
