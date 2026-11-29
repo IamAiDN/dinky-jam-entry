@@ -3,6 +3,8 @@
 [ext_resource type="Script" uid="uid://og1fiexgjtbl" path="res://Scripts/player.gd" id="1_cvnsp"]
 [ext_resource type="Texture2D" uid="uid://dfjd8vidtl1rd" path="res://Asset/DinoSprites - vita.png" id="1_v0iea"]
 [ext_resource type="PackedScene" uid="uid://c2867syeyd1sw" path="res://Scenes/follower.tscn" id="2_6t5aa"]
+[ext_resource type="Script" uid="uid://gvhwnpstl2p3" path="res://Scripts/suck_area.gd" id="4_vgqql"]
+[ext_resource type="Shader" uid="uid://bafd1n4hgy3bv" path="res://Shaders/wind.gdshader" id="5_fkybt"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_cvnsp"]
 atlas = ExtResource("1_v0iea")
@@ -148,6 +150,14 @@ animations = [{
 radius = 6.0
 height = 16.0
 
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_vgqql"]
+shader = ExtResource("5_fkybt")
+shader_parameter/wind_color = Color(0.85, 0.96, 1, 0.75)
+shader_parameter/speed = 4.0
+shader_parameter/line_count = 5.0
+shader_parameter/line_length = 0.45
+shader_parameter/line_thickness = 0.18
+
 [sub_resource type="CapsuleShape2D" id="CapsuleShape2D_xn6a8"]
 radius = 8.0
 height = 22.0
@@ -184,11 +194,15 @@ one_shot = true
 
 [node name="SuckArea" type="Area2D" parent="SuckPivot" unique_id=1253481239]
 collision_mask = 3
+script = ExtResource("4_vgqql")
 
 [node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="SuckPivot/SuckArea" unique_id=1445170697]
 position = Vector2(2, 0)
 scale = Vector2(1.171875, 1)
 polygon = PackedVector2Array(-1, 0, 51, -20, 51, 20)
+
+[node name="WindMask" type="Polygon2D" parent="SuckPivot/SuckArea" unique_id=1896396328]
+material = SubResource("ShaderMaterial_vgqql")
 
 [node name="MountPoint" type="Marker2D" parent="SuckPivot" unique_id=1975588571]
 

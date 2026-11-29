@@ -15,6 +15,7 @@ extends CharacterBody2D
 @onready var suck_pivot: Node2D = $SuckPivot
 @onready var suck_zone: Area2D = $SuckPivot/SuckArea
 @onready var mount_point: Node2D = $SuckPivot/MountPoint
+@onready var wind_mask: Polygon2D = $SuckPivot/SuckArea/WindMask
 
 signal follower_count_changed(count: int)
 
@@ -28,17 +29,21 @@ var lives: int = 3
 
 func _ready() -> void:
 	lives = 3
+	wind_mask.visible = false
 	animations.animation_finished.connect(_on_animation_finished)
 	follower_count_changed.emit(followers.size())
 
 func _physics_process(delta: float) -> void:
+	var is_sucking := Input.is_action_pressed("suck_attack") and current_state != State.DAMAGE
+	wind_mask.visible = is_sucking
+	
 	_get_input()
 	_update_movement(delta)
 	_update_states()
 	_update_animation()
 	move_and_slide()
 
-	if Input.is_action_pressed("suck_attack"):
+	if is_sucking:
 		suck_enemies(delta)
 
 func _get_input() -> void:

@@ -122,11 +122,20 @@ position = Vector2(0, -14)
 [node name="enemy_slime" parent="." unique_id=1979659642 instance=ExtResource("6_vn460")]
 position = Vector2(210, -27)
 
+[node name="enemy_slime5" parent="." unique_id=493272076 instance=ExtResource("6_vn460")]
+position = Vector2(223, -41)
+
 [node name="enemy_slime3" parent="." unique_id=1791450866 instance=ExtResource("6_vn460")]
 position = Vector2(-68, -8)
 
+[node name="enemy_slime4" parent="." unique_id=1078778549 instance=ExtResource("6_vn460")]
+position = Vector2(-49, -9)
+
 [node name="enemy_slime2" parent="." unique_id=1855840296 instance=ExtResource("6_vn460")]
 position = Vector2(490, -55)
+
+[node name="enemy_slime6" parent="." unique_id=1086815371 instance=ExtResource("6_vn460")]
+position = Vector2(508, -90)
 
 [node name="Cage" parent="." unique_id=974964046 groups=["now_bullets"] instance=ExtResource("7_r8hce")]
 position = Vector2(198, -79)
