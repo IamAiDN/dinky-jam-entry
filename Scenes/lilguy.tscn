@@ -1,8 +1,10 @@
 [gd_scene format=3 uid="uid://bh3twiqduknif"]
 
+[ext_resource type="Script" uid="uid://c2c8vt172gqjn" path="res://Scripts/lilguy.gd" id="1_47wxg"]
 [ext_resource type="Texture2D" uid="uid://2bq0rkiesu1p" path="res://Asset/capling_walk_0.png" id="1_ejbdk"]
 
 [node name="lilguy" type="Node2D" unique_id=2010221063]
+script = ExtResource("1_47wxg")
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=631886659]
 texture = ExtResource("1_ejbdk")
