@@ -16,6 +16,8 @@ extends CharacterBody2D
 @onready var suck_zone: Area2D = $SuckPivot/SuckArea
 @onready var mount_point: Node2D = $SuckPivot/MountPoint
 
+signal follower_count_changed(count: int)
+
 enum State { IDLE, WALKING, JUMP, DOWN, DAMAGE }
 
 var current_state: State = State.IDLE
@@ -27,6 +29,7 @@ var lives: int = 3
 func _ready() -> void:
 	lives = 3
 	animations.animation_finished.connect(_on_animation_finished)
+	follower_count_changed.emit(followers.size())
 
 func _physics_process(delta: float) -> void:
 	_get_input()
@@ -51,6 +54,7 @@ func _get_input() -> void:
 			return
 		else:
 			var current_shot = followers.pop_back()
+			follower_count_changed.emit(followers.size())
 			current_shot.have_i_been_shot = true
 			var arrow = current_shot.get_global_mouse_position() - current_shot.global_position
 			var direction = arrow.normalized()
@@ -151,6 +155,7 @@ func generate_followers() -> void:
 		
 	var follower: Node2D = follower_scene.instantiate()
 	followers.append(follower)
+	follower_count_changed.emit(followers.size())
 	get_parent().add_child(follower)
 	var behind_offset: Vector2 = Vector2(-20.0 * facing_dir, 0.0)
 	follower.global_position = global_position + behind_offset

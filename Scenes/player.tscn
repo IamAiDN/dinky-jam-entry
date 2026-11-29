@@ -192,7 +192,7 @@ polygon = PackedVector2Array(-1, 0, 51, -20, 51, 20)
 
 [node name="MountPoint" type="Marker2D" parent="SuckPivot" unique_id=1975588571]
 
-[node name="HitBox" type="Area2D" parent="." unique_id=1227937498]
+[node name="HitBox" type="Area2D" parent="." unique_id=1227937498 groups=["player"]]
 collision_layer = 16
 collision_mask = 3
 
