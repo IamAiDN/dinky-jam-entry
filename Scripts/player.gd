@@ -26,6 +26,7 @@ var current_follower_count: int = 0
 var followers: Array[Node2D] = []
 var facing_dir: float = 1.0
 var lives: int = 3
+var eat_sound = preload("res://Asset/eaten.wav")
 
 func _ready() -> void:
 	lives = 3
@@ -151,6 +152,8 @@ func suck_enemies(delta: float) -> void:
 			body.global_position = body.global_position.move_toward(mount_point.global_position, suck_speed * delta)
 			body.scale = body.scale.lerp(Vector2.ZERO, 1.0 * delta)
 			if body.global_position.distance_to(mount_point.global_position) <= 15.0:
+				$AudioStreamPlayer2D.stream = eat_sound
+				$AudioStreamPlayer2D.play()
 				generate_followers()
 				body.queue_free()
 
