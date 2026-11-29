@@ -163,7 +163,7 @@ func _on_hit_box_area_entered(area: Area2D) -> void:
 		lives -= 1
 		print(lives)
 		if lives <= 0:
-			queue_free()
+			get_tree().call_deferred("reload_current_scene")
 			return
 			
 		current_state = State.DAMAGE

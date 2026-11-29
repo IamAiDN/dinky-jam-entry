@@ -1,0 +1,61 @@
+[gd_scene format=3 uid="uid://bavmlvtshnjcu"]
+
+[ext_resource type="Texture2D" uid="uid://nij0oij0oi1j" path="res://Asset/Heart_Full_64.png" id="1_gmh8u"]
+[ext_resource type="Script" uid="uid://xr08r8rf0vid" path="res://Scripts/main_ui.gd" id="1_kqhp1"]
+[ext_resource type="Texture2D" uid="uid://cinr7q7rsjhj2" path="res://Asset/Heart_Empty_64.png" id="2_f28it"]
+[ext_resource type="Texture2D" uid="uid://2bq0rkiesu1p" path="res://Asset/capling_walk_0.png" id="4_dcbcb"]
+
+[node name="MainUI" type="CanvasLayer" unique_id=623314854]
+script = ExtResource("1_kqhp1")
+alt_heart = ExtResource("2_f28it")
+
+[node name="HeartBox" type="HBoxContainer" parent="." unique_id=1233425100]
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -100.0
+offset_right = 100.0
+offset_bottom = 64.0
+grow_horizontal = 2
+alignment = 1
+
+[node name="Heart1" type="TextureRect" parent="HeartBox" unique_id=2010373240]
+layout_mode = 2
+texture = ExtResource("1_gmh8u")
+
+[node name="Heart2" type="TextureRect" parent="HeartBox" unique_id=1020661885]
+layout_mode = 2
+texture = ExtResource("1_gmh8u")
+
+[node name="Heart3" type="TextureRect" parent="HeartBox" unique_id=1195657746]
+layout_mode = 2
+texture = ExtResource("1_gmh8u")
+
+[node name="lilguys_freed_counter" type="HBoxContainer" parent="." unique_id=202942493]
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -40.0
+offset_bottom = 40.0
+grow_horizontal = 0
+size_flags_horizontal = 3
+size_flags_vertical = 3
+
+[node name="TextureRect" type="TextureRect" parent="lilguys_freed_counter" unique_id=984452623]
+layout_mode = 2
+offset_transform_enabled = true
+offset_transform_position = Vector2(0, -5)
+offset_transform_scale = Vector2(1.2, 1.2)
+texture = ExtResource("4_dcbcb")
+expand_mode = 2
+
+[node name="lilcounter" type="RichTextLabel" parent="lilguys_freed_counter" unique_id=381840544]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_font_sizes/normal_font_size = 37
+text = "- 0"
+fit_content = true
+scroll_active = false
+autowrap_mode = 0
+horizontal_alignment = 1
+vertical_alignment = 1

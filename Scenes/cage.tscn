@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://bfbh8f5t43o0s"]
 
-[ext_resource type="Script" uid="uid://dqnsgoup5t2a2" path="res://Scenes/cage.gd" id="1_c4qbs"]
+[ext_resource type="Script" uid="uid://dqnsgoup5t2a2" path="res://Scripts/cage.gd" id="1_c4qbs"]
 [ext_resource type="Texture2D" uid="uid://cajjxy85c1v53" path="res://Asset/chest_closed.png" id="1_wmog5"]
 [ext_resource type="PackedScene" uid="uid://bh3twiqduknif" path="res://Scenes/lilguy.tscn" id="2_6npmn"]
 
