@@ -11,7 +11,7 @@ config_version=5
 [application]
 
 config/name="dinky_jam_entry"
-run/main_scene="uid://28g3p0pbp8km"
+run/main_scene="uid://bcewqgtb68517"
 config/features=PackedStringArray("4.7", "GL Compatibility")
 config/icon="res://icon.svg"
 

@@ -4,7 +4,7 @@
 [ext_resource type="Texture2D" uid="uid://d3omrsfmxu6j1" path="res://Asset/BasicTerrain.png" id="2_ng020"]
 [ext_resource type="Texture2D" uid="uid://bdfn1sj58fc7b" path="res://Asset/SnowyGrass.png" id="3_ng020"]
 [ext_resource type="PackedScene" uid="uid://bavmlvtshnjcu" path="res://Scenes/main_ui.tscn" id="3_vn2uo"]
-[ext_resource type="AudioStream" uid="uid://c48mc0mfehugy" path="res://Asset/Level1.wav" id="4_mmf1u"]
+[ext_resource type="AudioStream" uid="uid://dimo5xsb4qrpg" path="res://Asset/Level2.wav" id="4_mmf1u"]
 [ext_resource type="PackedScene" uid="uid://3yb4d870h2w0" path="res://Scenes/crosshair.tscn" id="4_mtqcm"]
 [ext_resource type="PackedScene" uid="uid://bpo6d813imopg" path="res://Scenes/player.tscn" id="5_mmf1u"]
 [ext_resource type="PackedScene" uid="uid://ctm8y50rmvxhm" path="res://Scenes/enemy_slime.tscn" id="6_vn460"]
@@ -126,9 +126,7 @@ position = Vector2(0, 230)
 
 [node name="AudioStreamPlayer2D" type="AudioStreamPlayer" parent="Environment" unique_id=316149981]
 stream = ExtResource("4_mmf1u")
-pitch_scale = 0.82
 autoplay = true
-bus = &"Cave"
 
 [node name="UI Stuff" type="Node" parent="." unique_id=880129236]
 

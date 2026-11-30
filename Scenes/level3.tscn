@@ -11,6 +11,7 @@
 [ext_resource type="PackedScene" uid="uid://bfbh8f5t43o0s" path="res://Scenes/cage.tscn" id="7_r8hce"]
 [ext_resource type="PackedScene" uid="uid://diqj2vtfq8ajw" path="res://Scenes/exit_door.tscn" id="8_ca0bt"]
 [ext_resource type="Shader" uid="uid://dr35a4kogqiac" path="res://Shaders/unified_look.gdshader" id="10_vn2uo"]
+[ext_resource type="PackedScene" uid="uid://ednvc42bw3ey" path="res://Scenes/win.tscn" id="11_vn7r1"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_bo1nx"]
 texture = ExtResource("2_ng020")
@@ -168,6 +169,7 @@ position = Vector2(-87, -93)
 [node name="exit_door" parent="." unique_id=635719141 instance=ExtResource("8_ca0bt")]
 z_index = -1
 position = Vector2(617, -94)
+next_level = ExtResource("11_vn7r1")
 
 [node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=1009798372]
 layer = 5
