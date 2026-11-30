@@ -62,6 +62,8 @@ func _get_input() -> void:
 			var current_shot = followers.pop_back()
 			follower_count_changed.emit(followers.size())
 			current_shot.have_i_been_shot = true
+			current_shot.shot_elapsed = 0.0
+			current_shot.returning = false
 			var arrow = current_shot.get_global_mouse_position() - current_shot.global_position
 			var direction = arrow.normalized()
 			current_shot.velocity = direction * current_shot.firing_speed
@@ -183,3 +185,8 @@ func _on_hit_box_area_entered(area: Area2D) -> void:
 		var knock_dir = sign(global_position.x - area.global_position.x)
 		velocity.x = knock_dir * knockback_force.x
 		velocity.y = knockback_force.y
+
+func reclaim_follower(follower: Node2D) -> void:
+	if not followers.has(follower):
+		followers.append(follower)
+		follower_count_changed.emit(followers.size())

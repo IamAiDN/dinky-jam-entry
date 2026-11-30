@@ -16,6 +16,8 @@ var _resolved_index: int = 1
 var _smooth_pos: Vector2
 var have_i_been_shot: bool = false
 var velocity: Vector2 = Vector2(100, 0)
+var shot_elapsed: float = 0.0
+var returning: bool = false
 
 @onready var _anim: AnimatedSprite2D = get_node_or_null("AnimatedSprite2D")
 
@@ -58,6 +60,9 @@ func _physics_process(delta: float) -> void:
 		
 	if have_i_been_shot == true:
 		global_position += velocity * delta
+		shot_elapsed += delta
+		if shot_elapsed >= 1.0:
+			_start_return()
 		return
 
 	if queue_index <= 0:
@@ -82,6 +87,18 @@ func _physics_process(delta: float) -> void:
 		_smooth_pos = _smooth_pos.lerp(target_pos, weight)
 
 	global_position = _smooth_pos.round()
+	
+	if returning and _smooth_pos.distance_to(target_pos) < 8.0:
+		returning = false
+		remove_from_group("now_bullets")
+		if is_instance_valid(player):
+			player.reclaim_follower(self)
 
 	if _anim != null:
 		_anim.flip_h = facing_dir < 0
+
+func _start_return() -> void:
+	have_i_been_shot = false
+	returning = true
+	_smooth_pos = global_position
+	add_to_group("followers")
