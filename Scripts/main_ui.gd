@@ -10,9 +10,9 @@ extends CanvasLayer
 @export var alt_heart: Texture2D
 
 func _ready() -> void:
-	print("level_manager is: ", level_manager)
 	if level_manager:
 		level_manager.lilguys_freed_changed.connect(_on_lilguys_freed_changed)
+		lil_counter.text = str(" - 0 / ", level_manager.total_lilguys_in_level)
 
 func _process(delta: float) -> void:
 	if player == null:
@@ -29,5 +29,4 @@ func _process(delta: float) -> void:
 		heart_two.texture = alt_heart
 
 func _on_lilguys_freed_changed(new_count: int) -> void:
-	print("signal received! count: ", new_count)
-	lil_counter.text = str("- ", new_count)
+	lil_counter.text = str(" - ", new_count, " / ", level_manager.total_lilguys_in_level)

@@ -151,8 +151,9 @@ func _on_animation_finished() -> void:
 func suck_enemies(delta: float) -> void:
 	for body: Node2D in suck_zone.get_overlapping_bodies():
 		if body.is_in_group("enemy"):
+			body.suck_timer = 0.1
 			body.global_position = body.global_position.move_toward(mount_point.global_position, suck_speed * delta)
-			body.scale = body.scale.lerp(Vector2.ZERO, 1.0 * delta)
+			body.scale = body.scale.lerp(Vector2.ZERO, 5.0 * delta)
 			if body.global_position.distance_to(mount_point.global_position) <= 15.0:
 				$AudioStreamPlayer2D.stream = eat_sound
 				$AudioStreamPlayer2D.play()
@@ -166,9 +167,9 @@ func generate_followers() -> void:
 	var follower: Node2D = follower_scene.instantiate()
 	followers.append(follower)
 	follower_count_changed.emit(followers.size())
+	var spawn_pos := global_position + Vector2(-20.0 * facing_dir, 0.0)
+	follower.global_position = spawn_pos
 	get_parent().add_child(follower)
-	var behind_offset: Vector2 = Vector2(-20.0 * facing_dir, 0.0)
-	follower.global_position = global_position + behind_offset
 
 func _on_hit_box_area_entered(area: Area2D) -> void:
 	if current_state == State.DAMAGE:

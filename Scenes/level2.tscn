@@ -124,7 +124,7 @@ tile_set = SubResource("TileSet_xn6a8")
 [node name="KillPlane" type="Node2D" parent="Environment" unique_id=2036084884]
 position = Vector2(0, 230)
 
-[node name="AudioStreamPlayer2D" type="AudioStreamPlayer2D" parent="Environment" unique_id=289028125]
+[node name="AudioStreamPlayer2D" type="AudioStreamPlayer" parent="Environment" unique_id=316149981]
 stream = ExtResource("4_mmf1u")
 pitch_scale = 0.82
 autoplay = true
@@ -165,16 +165,16 @@ position = Vector2(-334, -76)
 [node name="enemy_slime4" parent="." unique_id=1078778549 instance=ExtResource("6_vn460")]
 position = Vector2(81, 164)
 
-[node name="Cage" parent="." unique_id=974964046 groups=["now_bullets"] instance=ExtResource("7_r8hce")]
+[node name="Cage" parent="." unique_id=974964046 groups=["cages"] instance=ExtResource("7_r8hce")]
 position = Vector2(144, 150)
 
-[node name="Cage4" parent="." unique_id=1067429109 groups=["now_bullets"] instance=ExtResource("7_r8hce")]
+[node name="Cage4" parent="." unique_id=1067429109 groups=["cages"] instance=ExtResource("7_r8hce")]
 position = Vector2(-285, -108)
 
 [node name="enemy_slime7" parent="." unique_id=1704658445 instance=ExtResource("6_vn460")]
 position = Vector2(-341, 198)
 
-[node name="Cage5" parent="." unique_id=838438110 groups=["now_bullets"] instance=ExtResource("7_r8hce")]
+[node name="Cage5" parent="." unique_id=838438110 groups=["cages"] instance=ExtResource("7_r8hce")]
 position = Vector2(-249, 196)
 
 [node name="exit_door" parent="." unique_id=635719141 instance=ExtResource("8_ca0bt")]

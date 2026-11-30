@@ -33,7 +33,7 @@ func lilguys_freed_from_cages(amount: int = 1) -> void:
 	lilguys_freed_count += amount
 	lilguys_freed_changed.emit(lilguys_freed_count)
 	
-	if lilguys_freed_count == total_lilguys_in_level:
+	if lilguys_freed_count >= total_lilguys_in_level:
 		exit_opened = true
 		open_exit()
 

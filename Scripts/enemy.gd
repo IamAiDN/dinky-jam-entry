@@ -12,12 +12,20 @@ extends CharacterBody2D
 var gravity: float = 1000.0
 var move_dir: int = 0 # -1 = left, 0 = idle, 1 = right
 var state_timer: float = 0.0
+var suck_timer: float = 0.0
 
 func _ready() -> void:
 	animations.play("idle")
 	_pick_next_state()
 
 func _physics_process(delta: float) -> void:
+	if suck_timer > 0.0:
+		suck_timer -= delta
+		velocity = Vector2.ZERO
+		return
+	
+	scale = scale.lerp(Vector2.ONE, 8.0 * delta)
+	
 	state_timer -= delta
 	if state_timer <= 0.0:
 		_pick_next_state()
