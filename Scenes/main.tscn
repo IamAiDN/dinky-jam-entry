@@ -10,6 +10,7 @@
 [ext_resource type="PackedScene" uid="uid://bfbh8f5t43o0s" path="res://Scenes/cage.tscn" id="6_21xkr"]
 [ext_resource type="PackedScene" uid="uid://diqj2vtfq8ajw" path="res://Scenes/exit_door.tscn" id="8_344ge"]
 [ext_resource type="PackedScene" uid="uid://csymswxhi02rm" path="res://Scenes/level2.tscn" id="9_ynf5e"]
+[ext_resource type="Shader" uid="uid://dr35a4kogqiac" path="res://Shaders/unified_look.gdshader" id="11_d1ilt"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_bo1nx"]
 texture = ExtResource("1_jjgbg")
@@ -63,6 +64,12 @@ texture = ExtResource("1_jjgbg")
 physics_layer_0/collision_layer = 1
 physics_layer_0/collision_mask = 16
 sources/0 = SubResource("TileSetAtlasSource_bo1nx")
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_xn6a8"]
+shader = ExtResource("11_d1ilt")
+shader_parameter/levels = 6.0
+shader_parameter/saturation = 0.65
+shader_parameter/vignette_strength = 0.35
 
 [node name="main" type="Node2D" unique_id=245791973]
 metadata/_edit_horizontal_guides_ = [120.0]
@@ -143,3 +150,13 @@ position = Vector2(889, 16)
 z_index = -1
 position = Vector2(1234, 50)
 next_level = ExtResource("9_ynf5e")
+
+[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=148219828]
+
+[node name="ColorRect" type="ColorRect" parent="CanvasLayer" unique_id=984228610]
+material = SubResource("ShaderMaterial_xn6a8")
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
