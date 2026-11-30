@@ -4,6 +4,7 @@
 [ext_resource type="Texture2D" uid="uid://d3omrsfmxu6j1" path="res://Asset/BasicTerrain.png" id="2_ng020"]
 [ext_resource type="Texture2D" uid="uid://bdfn1sj58fc7b" path="res://Asset/SnowyGrass.png" id="3_ng020"]
 [ext_resource type="PackedScene" uid="uid://bavmlvtshnjcu" path="res://Scenes/main_ui.tscn" id="3_vn2uo"]
+[ext_resource type="AudioStream" uid="uid://c48mc0mfehugy" path="res://Asset/Level1.wav" id="4_h6p24"]
 [ext_resource type="PackedScene" uid="uid://3yb4d870h2w0" path="res://Scenes/crosshair.tscn" id="4_mtqcm"]
 [ext_resource type="PackedScene" uid="uid://bpo6d813imopg" path="res://Scenes/player.tscn" id="5_mmf1u"]
 [ext_resource type="PackedScene" uid="uid://ctm8y50rmvxhm" path="res://Scenes/enemy_slime.tscn" id="6_vn460"]
@@ -121,9 +122,15 @@ tile_set = SubResource("TileSet_xn6a8")
 [node name="KillPlane" type="Node2D" parent="Environment" unique_id=2036084884]
 position = Vector2(0, 121)
 
+[node name="AudioStreamPlayer2D" type="AudioStreamPlayer2D" parent="Environment" unique_id=316677063]
+stream = ExtResource("4_h6p24")
+pitch_scale = 1.05
+autoplay = true
+
 [node name="UI Stuff" type="Node" parent="." unique_id=880129236]
 
 [node name="MainUI" parent="UI Stuff" unique_id=623314854 instance=ExtResource("3_vn2uo")]
+layer = 10
 
 [node name="Crosshair" parent="UI Stuff" unique_id=391948225 instance=ExtResource("4_mtqcm")]
 z_index = 1
@@ -163,6 +170,7 @@ z_index = -1
 position = Vector2(617, -94)
 
 [node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=1009798372]
+layer = 5
 
 [node name="ColorRect" type="ColorRect" parent="CanvasLayer" unique_id=605126525]
 material = SubResource("ShaderMaterial_mtqcm")

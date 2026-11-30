@@ -8,7 +8,7 @@ uniform float vignette_strength : hint_range(0.0, 1.0) = 0.35;
 void fragment() {
 	vec3 col = texture(screen_tex, SCREEN_UV).rgb;
 	
-	float luma = dot(col, vec3(0.229, 0.587, 0.114));
+	float luma = dot(col, vec3(0.299, 0.587, 0.114));
 	col = mix(vec3(luma), col, saturation);
 	
 	col = floor(col * levels + 0.5) / levels;
