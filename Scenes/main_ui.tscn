@@ -9,6 +9,15 @@
 script = ExtResource("1_kqhp1")
 alt_heart = ExtResource("2_f28it")
 
+[node name="ColorRect" type="ColorRect" parent="." unique_id=1737396151]
+modulate = Color(1, 1, 1, 0)
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.5058824, 0, 0, 1)
+
 [node name="HeartBox" type="HBoxContainer" parent="." unique_id=1233425100]
 anchors_preset = 5
 anchor_left = 0.5
