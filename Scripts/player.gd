@@ -27,6 +27,8 @@ var followers: Array[Node2D] = []
 var facing_dir: float = 1.0
 var lives: int = 3
 var eat_sound = preload("res://Asset/eaten.wav")
+var hurt_sound = preload("res://Asset/hurt.wav")
+var fire_sound = preload("res://Asset/fire.wav")
 
 func _ready() -> void:
 	lives = 3
@@ -68,6 +70,7 @@ func _get_input() -> void:
 			var direction = arrow.normalized()
 			current_shot.velocity = direction * current_shot.firing_speed
 			current_shot.add_to_group("now_bullets")
+			Sfx.play(fire_sound)
 			current_shot.remove_from_group("followers")
 			
 	var direction: float = Input.get_axis("move_left", "move_right")
@@ -177,6 +180,7 @@ func _on_hit_box_area_entered(area: Area2D) -> void:
 		
 	if area.get_parent().is_in_group("enemy") and ! Input.is_action_pressed("suck_attack"):
 		lives -= 1
+		Sfx.play(hurt_sound)
 		print(lives)
 		if lives <= 0:
 			get_tree().call_deferred("reload_current_scene")

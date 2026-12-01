@@ -7,8 +7,6 @@
 [ext_resource type="PackedScene" uid="uid://ctm8y50rmvxhm" path="res://Scenes/enemy_slime.tscn" id="3_8gbba"]
 [ext_resource type="PackedScene" uid="uid://3yb4d870h2w0" path="res://Scenes/crosshair.tscn" id="3_21xkr"]
 [ext_resource type="AudioStream" uid="uid://c48mc0mfehugy" path="res://Asset/Level1.wav" id="3_hptm8"]
-[ext_resource type="Texture2D" uid="uid://cqkwjx5nty0dq" path="res://Asset/back.png" id="4_6iyac"]
-[ext_resource type="Texture2D" uid="uid://w2c87bqmtibq" path="res://Asset/middle.png" id="5_fdnlq"]
 [ext_resource type="PackedScene" uid="uid://bfbh8f5t43o0s" path="res://Scenes/cage.tscn" id="6_21xkr"]
 [ext_resource type="PackedScene" uid="uid://diqj2vtfq8ajw" path="res://Scenes/exit_door.tscn" id="8_344ge"]
 [ext_resource type="PackedScene" uid="uid://csymswxhi02rm" path="res://Scenes/level2.tscn" id="9_ynf5e"]
@@ -95,32 +93,6 @@ tile_set = SubResource("TileSet_xn6a8")
 [node name="AudioStreamPlayer2D" type="AudioStreamPlayer" parent="Environment" unique_id=1577463226]
 stream = ExtResource("3_hptm8")
 autoplay = true
-
-[node name="Background" type="CanvasLayer" parent="Environment" unique_id=264251600]
-layer = -1
-
-[node name="TextureRect" type="TextureRect" parent="Environment/Background" unique_id=146470912]
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-grow_horizontal = 2
-grow_vertical = 2
-scale = Vector2(3.5, 3.5)
-texture = ExtResource("4_6iyac")
-stretch_mode = 1
-
-[node name="Middle" type="CanvasLayer" parent="Environment" unique_id=279649425]
-layer = -1
-
-[node name="TextureRect" type="TextureRect" parent="Environment/Middle" unique_id=1311539731]
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-grow_horizontal = 2
-grow_vertical = 2
-scale = Vector2(2.6, 2.6)
-texture = ExtResource("5_fdnlq")
-stretch_mode = 1
 
 [node name="UI Stuff" type="Node" parent="." unique_id=880129236]
 

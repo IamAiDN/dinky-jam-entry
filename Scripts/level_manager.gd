@@ -14,6 +14,7 @@ var lilguys_freed_count: int = 0
 
 var exit_opened: bool = false
 var alt_door_sprite = preload("res://Asset/door_open.png")
+var exit_sound := preload("res://Asset/exit_open.wav")
 
 func _ready() -> void:
 	Input.mouse_mode = Input.MOUSE_MODE_HIDDEN
@@ -28,7 +29,6 @@ func _process(delta: float) -> void:
 	if player.global_position.y >= kill_plane.global_position.y:
 		get_tree().call_deferred("reload_current_scene")
 	
-	
 func lilguys_freed_from_cages(amount: int = 1) -> void:
 	lilguys_freed_count += amount
 	lilguys_freed_changed.emit(lilguys_freed_count)
@@ -39,6 +39,7 @@ func lilguys_freed_from_cages(amount: int = 1) -> void:
 
 func open_exit() -> void:
 	exit_door.texture = alt_door_sprite
+	Sfx.play(exit_sound)
 	exit_area.set_deferred("disabled", false)
 
 func _on_follower_count_changed(count: int) -> void:
