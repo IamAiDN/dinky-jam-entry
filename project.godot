@@ -10,7 +10,7 @@ config_version=5
 
 [application]
 
-config/name="dinky_jam_entry"
+config/name="The Mildly Helpful Dino"
 run/main_scene="uid://bcewqgtb68517"
 config/features=PackedStringArray("4.7", "GL Compatibility")
 config/icon="res://icon.svg"
