@@ -1,6 +1,7 @@
 extends Node
 
 signal lilguys_freed_changed(new_count: int)
+signal exit_door_opened
 
 @onready var player = $"../../Player"
 @onready var crosshair = $"../../UI Stuff/Crosshair"
@@ -41,6 +42,7 @@ func open_exit() -> void:
 	exit_door.texture = alt_door_sprite
 	Sfx.play(exit_sound)
 	exit_area.set_deferred("disabled", false)
+	exit_door_opened.emit()
 
 func _on_follower_count_changed(count: int) -> void:
 	crosshair.visible = count > 0
