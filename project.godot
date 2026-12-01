@@ -33,6 +33,10 @@ followers=""
 cages=""
 now_bullets=""
 
+[gui]
+
+theme/custom="uid://ikxly7dafcxq"
+
 [input]
 
 move_left={

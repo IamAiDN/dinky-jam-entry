@@ -3,6 +3,11 @@
 [ext_resource type="Script" uid="uid://benb6pfw6ww8t" path="res://Scripts/title.gd" id="1_w31pl"]
 [ext_resource type="PackedScene" uid="uid://28g3p0pbp8km" path="res://Scenes/main.tscn" id="2_ekrfg"]
 [ext_resource type="Theme" uid="uid://ikxly7dafcxq" path="res://game_ui.tres" id="3_fp2oq"]
+[ext_resource type="Texture2D" uid="uid://wtb6q2fk3won" path="res://Asset/A.png" id="4_yosvi"]
+[ext_resource type="Texture2D" uid="uid://b8wys6b76crb8" path="res://Asset/D.png" id="5_2qdx2"]
+[ext_resource type="Texture2D" uid="uid://cqhtu13wj0g1w" path="res://Asset/SPACE.png" id="6_2qdx2"]
+[ext_resource type="Texture2D" uid="uid://cpqn15fmxo2wf" path="res://Asset/R_MOUSE.png" id="7_yu0ss"]
+[ext_resource type="Texture2D" uid="uid://su7uqela0x76" path="res://Asset/L_MOUSE.png" id="8_6aagf"]
 
 [sub_resource type="Gradient" id="Gradient_3mm25"]
 colors = PackedColorArray(0.6725132, 0.5963923, 0.3778731, 1, 0.8352941, 0.5176471, 0.14509805, 1)
@@ -56,11 +61,23 @@ anchor_right = 1.0
 offset_bottom = 123.0
 grow_horizontal = 2
 theme_override_font_sizes/normal_font_size = 84
-text = "THE MIlDLY HELPFUL DINO"
+text = "THE MILDLY HELPFUL DINO"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="RichTextLabel3" type="RichTextLabel" parent="." unique_id=828391003]
+layout_mode = 0
+offset_left = 32.0
+offset_top = 401.0
+offset_right = 1249.0
+offset_bottom = 524.0
+theme_override_font_sizes/normal_font_size = 35
+text = "Suck the slimes up, fire your buddies at the cage and free the lil' guys"
 horizontal_alignment = 1
 vertical_alignment = 1
 
 [node name="RichTextLabel2" type="RichTextLabel" parent="." unique_id=180425321]
+visible = false
 layout_mode = 1
 anchors_preset = 12
 anchor_top = 1.0
@@ -73,5 +90,93 @@ theme_override_font_sizes/normal_font_size = 33
 text = "A / D - Move Left / Right									SPACE - JUMP 										Mouse Left - Fire										Mouse Right - Suck Enemies"
 horizontal_alignment = 1
 vertical_alignment = 1
+
+[node name="Controls" type="HBoxContainer" parent="." unique_id=2039185119]
+layout_mode = 1
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -385.0
+offset_top = -146.0
+offset_right = 385.0
+grow_horizontal = 2
+grow_vertical = 0
+theme_override_constants/separation = 56
+
+[node name="Move" type="VBoxContainer" parent="Controls" unique_id=799376241]
+layout_mode = 2
+
+[node name="Keys" type="HBoxContainer" parent="Controls/Move" unique_id=500488210]
+layout_mode = 2
+
+[node name="A" type="TextureRect" parent="Controls/Move/Keys" unique_id=1884389418]
+custom_minimum_size = Vector2(100, 100)
+layout_mode = 2
+texture = ExtResource("4_yosvi")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="D" type="TextureRect" parent="Controls/Move/Keys" unique_id=1964265619]
+custom_minimum_size = Vector2(100, 100)
+layout_mode = 2
+texture = ExtResource("5_2qdx2")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Move" type="Label" parent="Controls/Move" unique_id=813606221]
+layout_mode = 2
+theme_override_font_sizes/font_size = 30
+text = "Move"
+horizontal_alignment = 1
+
+[node name="Jump" type="VBoxContainer" parent="Controls" unique_id=1733686435]
+layout_mode = 2
+
+[node name="Space" type="TextureRect" parent="Controls/Jump" unique_id=890365401]
+custom_minimum_size = Vector2(100, 100)
+layout_mode = 2
+texture = ExtResource("6_2qdx2")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Jump" type="Label" parent="Controls/Jump" unique_id=1827556890]
+layout_mode = 2
+theme_override_font_sizes/font_size = 30
+text = "Jump"
+horizontal_alignment = 1
+
+[node name="Fire" type="VBoxContainer" parent="Controls" unique_id=270559077]
+layout_mode = 2
+
+[node name="L_Mouse" type="TextureRect" parent="Controls/Fire" unique_id=1427700591]
+custom_minimum_size = Vector2(100, 100)
+layout_mode = 2
+texture = ExtResource("8_6aagf")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Fire" type="Label" parent="Controls/Fire" unique_id=1023085790]
+layout_mode = 2
+theme_override_font_sizes/font_size = 30
+text = "Fire"
+horizontal_alignment = 1
+
+[node name="Suck" type="VBoxContainer" parent="Controls" unique_id=1433787726]
+layout_mode = 2
+
+[node name="R_Mouse" type="TextureRect" parent="Controls/Suck" unique_id=153599593]
+custom_minimum_size = Vector2(100, 100)
+layout_mode = 2
+texture = ExtResource("7_yu0ss")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Suck" type="Label" parent="Controls/Suck" unique_id=1604254896]
+layout_mode = 2
+theme_override_font_sizes/font_size = 30
+text = "Suck Enemies"
+horizontal_alignment = 1
 
 [connection signal="pressed" from="Button" to="." method="_on_button_pressed"]
