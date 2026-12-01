@@ -10,9 +10,9 @@
 [ext_resource type="Texture2D" uid="uid://su7uqela0x76" path="res://Asset/L_MOUSE.png" id="8_6aagf"]
 
 [sub_resource type="Gradient" id="Gradient_3mm25"]
-colors = PackedColorArray(0.6725132, 0.5963923, 0.3778731, 1, 0.8352941, 0.5176471, 0.14509805, 1)
+colors = PackedColorArray(0.1700736, 0.15837571, 0.22875693, 1, 0.09411765, 0.08627451, 0.13333334, 1)
 
-[sub_resource type="GradientTexture2D" id="GradientTexture2D_fp2oq"]
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_3mm25"]
 gradient = SubResource("Gradient_3mm25")
 fill = 1
 fill_from = Vector2(0.5, 0.5)
@@ -29,14 +29,14 @@ grow_vertical = 2
 script = ExtResource("1_w31pl")
 first_level = ExtResource("2_ekrfg")
 
-[node name="TextureRect" type="TextureRect" parent="." unique_id=1606117707]
+[node name="TextureRect" type="TextureRect" parent="." unique_id=1750988701]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
-texture = SubResource("GradientTexture2D_fp2oq")
+texture = SubResource("GradientTexture2D_3mm25")
 
 [node name="Button" type="Button" parent="." unique_id=1110200572]
 layout_mode = 1
@@ -60,6 +60,7 @@ anchors_preset = 10
 anchor_right = 1.0
 offset_bottom = 123.0
 grow_horizontal = 2
+theme_override_colors/default_color = Color(0.43137255, 0.40784314, 0.52156866, 1)
 theme_override_font_sizes/normal_font_size = 84
 text = "THE MILDLY HELPFUL DINO"
 horizontal_alignment = 1
@@ -71,6 +72,7 @@ offset_left = 32.0
 offset_top = 401.0
 offset_right = 1249.0
 offset_bottom = 524.0
+theme_override_colors/default_color = Color(0.43137255, 0.40784314, 0.52156866, 1)
 theme_override_font_sizes/normal_font_size = 35
 text = "Suck the slimes up, fire your buddies at the cage and free the lil' guys"
 horizontal_alignment = 1

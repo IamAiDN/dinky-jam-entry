@@ -4,7 +4,7 @@
 [ext_resource type="Theme" uid="uid://ikxly7dafcxq" path="res://game_ui.tres" id="2_3mm25"]
 
 [sub_resource type="Gradient" id="Gradient_3mm25"]
-colors = PackedColorArray(0.6725132, 0.5963923, 0.3778731, 1, 0.8352941, 0.5176471, 0.14509805, 1)
+colors = PackedColorArray(0.1700736, 0.15837571, 0.22875693, 1, 0.09411765, 0.08627451, 0.13333334, 1)
 
 [sub_resource type="GradientTexture2D" id="GradientTexture2D_3mm25"]
 gradient = SubResource("Gradient_3mm25")
@@ -37,6 +37,7 @@ anchors_preset = 10
 anchor_right = 1.0
 offset_bottom = 42.0
 grow_horizontal = 2
+theme_override_colors/default_color = Color(0.43137255, 0.40784314, 0.52156866, 1)
 theme_override_font_sizes/normal_font_size = 50
 text = "You did it! You saved all the lil' guys!"
 fit_content = true
@@ -53,6 +54,7 @@ anchor_bottom = 1.0
 offset_top = -206.0
 grow_horizontal = 2
 grow_vertical = 0
+theme_override_colors/default_color = Color(0.43137255, 0.40784314, 0.52156866, 1)
 theme_override_font_sizes/normal_font_size = 25
 text = "Thanks for playing my entry into the Dinky Game Jam!"
 fit_content = true
