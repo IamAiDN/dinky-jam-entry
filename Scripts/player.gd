@@ -181,7 +181,6 @@ func _on_hit_box_area_entered(area: Area2D) -> void:
 	if area.get_parent().is_in_group("enemy") and ! Input.is_action_pressed("suck_attack"):
 		lives -= 1
 		Sfx.play(hurt_sound)
-		print(lives)
 		if lives <= 0:
 			get_tree().call_deferred("reload_current_scene")
 			return
