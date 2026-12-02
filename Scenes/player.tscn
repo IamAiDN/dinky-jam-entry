@@ -171,7 +171,7 @@ follower_scene = ExtResource("2_6t5aa")
 metadata/_edit_horizontal_guides_ = [18.0]
 
 [node name="Camera2D" type="Camera2D" parent="." unique_id=326163989]
-zoom = Vector2(3, 3)
+zoom = Vector2(2, 2)
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=662692109]
 sprite_frames = SubResource("SpriteFrames_xn6a8")

@@ -12,6 +12,7 @@
 [ext_resource type="PackedScene" uid="uid://bfbh8f5t43o0s" path="res://Scenes/cage.tscn" id="7_r8hce"]
 [ext_resource type="PackedScene" uid="uid://diqj2vtfq8ajw" path="res://Scenes/exit_door.tscn" id="8_ca0bt"]
 [ext_resource type="Shader" uid="uid://dr35a4kogqiac" path="res://Shaders/unified_look.gdshader" id="10_vn2uo"]
+[ext_resource type="Shader" uid="uid://bh5lrf7mcspmc" path="res://Shaders/snow.gdshader" id="10_wffsm"]
 [ext_resource type="PackedScene" uid="uid://ednvc42bw3ey" path="res://Scenes/win.tscn" id="11_vn7r1"]
 [ext_resource type="Texture2D" uid="uid://4nlpywjxxlso" path="res://Asset/0.png" id="13_fpsp3"]
 
@@ -106,6 +107,15 @@ shader_parameter/levels = 6.0
 shader_parameter/saturation = 0.65
 shader_parameter/vignette_strength = 0.35
 
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_xn6a8"]
+shader = ExtResource("10_wffsm")
+shader_parameter/speed = 0.25
+shader_parameter/swirl_strength = 2.9200001387
+shader_parameter/density = 35.0
+shader_parameter/flake_size = 0.18
+shader_parameter/layers = 3
+shader_parameter/snow_color = Color(1, 1, 1, 0.85)
+
 [node name="main" type="Node2D" unique_id=245791973]
 metadata/_edit_horizontal_guides_ = [120.0]
 
@@ -146,11 +156,41 @@ position = Vector2(736, -96)
 [node name="FallingPlatform4" parent="Environment" unique_id=380548726 instance=ExtResource("5_vwkqt")]
 position = Vector2(672, -112)
 
+[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=1009798372]
+layer = -1
+
+[node name="TextureRect" type="TextureRect" parent="CanvasLayer" unique_id=1498385489]
+z_index = -2
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("13_fpsp3")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="ColorRect" type="ColorRect" parent="CanvasLayer" unique_id=605126525]
+material = SubResource("ShaderMaterial_mtqcm")
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="ColorRect2" type="ColorRect" parent="CanvasLayer" unique_id=105833255]
+material = SubResource("ShaderMaterial_xn6a8")
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
 [node name="UI Stuff" type="Node" parent="." unique_id=880129236]
 
 [node name="MainUI" parent="UI Stuff" unique_id=623314854 instance=ExtResource("3_vn2uo")]
 layer = 10
-visible = false
 
 [node name="Crosshair" parent="UI Stuff" unique_id=391948225 instance=ExtResource("4_mtqcm")]
 z_index = 1
@@ -192,25 +232,3 @@ position = Vector2(537, -207)
 z_index = -1
 position = Vector2(395, -175)
 next_level = ExtResource("11_vn7r1")
-
-[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=1009798372]
-layer = -1
-
-[node name="TextureRect" type="TextureRect" parent="CanvasLayer" unique_id=1498385489]
-z_index = -2
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-grow_horizontal = 2
-grow_vertical = 2
-texture = ExtResource("13_fpsp3")
-expand_mode = 1
-stretch_mode = 5
-
-[node name="ColorRect" type="ColorRect" parent="CanvasLayer" unique_id=605126525]
-material = SubResource("ShaderMaterial_mtqcm")
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-grow_horizontal = 2
-grow_vertical = 2
