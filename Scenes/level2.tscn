@@ -141,6 +141,7 @@ position = Vector2(-208, 3)
 
 [node name="AudioStreamPlayer2D" type="AudioStreamPlayer" parent="Environment" unique_id=316149981]
 stream = ExtResource("4_mmf1u")
+volume_db = -2.0
 autoplay = true
 
 [node name="UI Stuff" type="Node" parent="." unique_id=880129236]

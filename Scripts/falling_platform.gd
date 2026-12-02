@@ -16,7 +16,6 @@ var rumble_id: int = 0
 @onready var drop_timer: Timer = $Drop_timer
 @onready var tile_map_layer: TileMapLayer = $TileMapLayer
 
-
 func _ready() -> void:
 	falling = false
 	start_position = position
@@ -24,14 +23,12 @@ func _ready() -> void:
 	drop_timer.timeout.connect(_on_drop_timer_timeout)
 	detector.body_exited.connect(_on_detector_body_exited)
 
-
 func _on_detector_body_entered(body: Node2D) -> void:
 	if busy or not body.is_in_group("player"):
 		return
 	busy = true
 	drop_timer.start()
 	_rumble()
-
 
 func _on_drop_timer_timeout() -> void:
 	falling = true
@@ -69,7 +66,6 @@ func _rumble() -> void:
 		elapsed += 0.03
 
 	tile_map_layer.position = base_pos
-
 
 func _on_detector_body_exited(body: Node2D) -> void:
 	if falling or not body.is_in_group("player"):

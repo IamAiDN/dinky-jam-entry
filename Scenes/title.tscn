@@ -8,6 +8,7 @@
 [ext_resource type="Texture2D" uid="uid://cqhtu13wj0g1w" path="res://Asset/SPACE.png" id="6_2qdx2"]
 [ext_resource type="Texture2D" uid="uid://cpqn15fmxo2wf" path="res://Asset/R_MOUSE.png" id="7_yu0ss"]
 [ext_resource type="Texture2D" uid="uid://su7uqela0x76" path="res://Asset/L_MOUSE.png" id="8_6aagf"]
+[ext_resource type="AudioStream" uid="uid://cpqhrvnudppn7" path="res://Asset/title.wav" id="9_6aagf"]
 
 [sub_resource type="Gradient" id="Gradient_3mm25"]
 colors = PackedColorArray(0.1700736, 0.15837571, 0.22875693, 1, 0.09411765, 0.08627451, 0.13333334, 1)
@@ -165,5 +166,9 @@ layout_mode = 2
 theme_override_font_sizes/font_size = 30
 text = "Suck Enemies"
 horizontal_alignment = 1
+
+[node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="." unique_id=514102186]
+stream = ExtResource("9_6aagf")
+autoplay = true
 
 [connection signal="pressed" from="Button" to="." method="_on_button_pressed"]

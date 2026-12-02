@@ -2,6 +2,7 @@
 
 [ext_resource type="Script" uid="uid://d3k2vgj18nakw" path="res://Scripts/win.gd" id="1_j84t1"]
 [ext_resource type="Theme" uid="uid://ikxly7dafcxq" path="res://game_ui.tres" id="2_3mm25"]
+[ext_resource type="AudioStream" uid="uid://dt7q6cs3b7r5e" path="res://Asset/victory.wav" id="3_611cj"]
 
 [sub_resource type="Gradient" id="Gradient_3mm25"]
 colors = PackedColorArray(0.1700736, 0.15837571, 0.22875693, 1, 0.09411765, 0.08627451, 0.13333334, 1)
@@ -78,5 +79,9 @@ grow_horizontal = 2
 grow_vertical = 2
 theme = ExtResource("2_3mm25")
 text = "Play Again"
+
+[node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="." unique_id=938750988]
+stream = ExtResource("3_611cj")
+autoplay = true
 
 [connection signal="pressed" from="Button" to="." method="_on_button_pressed"]

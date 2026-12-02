@@ -12,3 +12,5 @@ texture = ExtResource("1_ejbdk")
 
 [node name="AudioStreamPlayer2D" type="AudioStreamPlayer2D" parent="." unique_id=929222712]
 stream = ExtResource("3_ghwb3")
+volume_db = 15.0
+pitch_scale = 1.5
