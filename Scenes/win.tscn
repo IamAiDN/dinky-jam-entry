@@ -56,7 +56,8 @@ grow_horizontal = 2
 grow_vertical = 0
 theme_override_colors/default_color = Color(0.43137255, 0.40784314, 0.52156866, 1)
 theme_override_font_sizes/normal_font_size = 25
-text = "Thanks for playing my entry into the Dinky Game Jam!"
+text = "Thanks for playing my entry into the Dinky Game Jam!
+This project is also available on my github: gh.com/IamAiDN/dinky-jam-entry"
 fit_content = true
 scroll_active = false
 horizontal_alignment = 1
