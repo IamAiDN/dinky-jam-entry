@@ -18,6 +18,7 @@ var rumble_id: int = 0
 
 
 func _ready() -> void:
+	falling = false
 	start_position = position
 	detector.body_entered.connect(_on_detector_body_entered)
 	drop_timer.timeout.connect(_on_drop_timer_timeout)
@@ -42,7 +43,7 @@ func _on_drop_timer_timeout() -> void:
 	platform_dropped.emit()
 
 	await get_tree().create_timer(respawn_delay).timeout
-	reset()
+	queue_free()
 
 func _rumble() -> void:
 	rumble_id += 1
@@ -79,7 +80,7 @@ func _on_detector_body_exited(body: Node2D) -> void:
 	busy = false
 	
 func reset() -> void:
-	falling = false
 	position = start_position
 	busy = false
+	falling = false
 	platform_reset.emit()
