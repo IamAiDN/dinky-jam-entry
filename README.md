@@ -12,3 +12,4 @@ Background (Snowy): https://admurin.itch.io/parallax-backgrounds-snowy-mountains
 Background (Plains): https://admurin.itch.io/parallax-backgrounds-plains
 Walls / Grounds: https://actuallyelmo.itch.io/platformer-walls
 Control Icons: https://codecrash.itch.io/free-game-icons
+UI: https://linkninja.itch.io/heart-containers
