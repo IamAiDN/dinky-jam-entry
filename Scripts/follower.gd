@@ -35,7 +35,7 @@ func _ready() -> void:
 	_apply_color_variation()
 
 	if _anim != null:
-		_anim.play("idle")
+		_anim.play("g_idle")
 
 func _get_queue_index() -> int:
 	if queue_index > 0:

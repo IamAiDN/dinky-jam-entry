@@ -16,6 +16,7 @@ extends CharacterBody2D
 @onready var suck_zone: Area2D = $SuckPivot/SuckArea
 @onready var mount_point: Node2D = $SuckPivot/MountPoint
 @onready var wind_mask: Polygon2D = $SuckPivot/SuckArea/WindMask
+@onready var camera: Camera2D = $Camera2D
 
 signal follower_count_changed(count: int)
 signal damaged
@@ -36,6 +37,7 @@ func _ready() -> void:
 	wind_mask.visible = false
 	animations.animation_finished.connect(_on_animation_finished)
 	follower_count_changed.emit(followers.size())
+	_apply_camera_limits()
 
 func _physics_process(delta: float) -> void:
 	var is_sucking := Input.is_action_pressed("suck_attack") and current_state != State.DAMAGE
@@ -196,3 +198,14 @@ func reclaim_follower(follower: Node2D) -> void:
 	if not followers.has(follower):
 		followers.append(follower)
 		follower_count_changed.emit(followers.size())
+
+func _apply_camera_limits() -> void:
+	var ground := get_parent().find_child("Ground", true, false) as TileMapLayer
+	if ground == null or ground.tile_set == null:
+		return
+	var used := ground.get_used_rect()
+	var tile := ground.tile_set.tile_size
+	var left := ground.to_global(Vector2(used.position) * Vector2(tile))
+	var right := ground.to_global(Vector2(used.position + used.size) * Vector2(tile))
+	camera.limit_left = int(left.x)
+	camera.limit_right = int(right.x)

@@ -1,0 +1,62 @@
+[gd_scene format=3 uid="uid://cxopd0onbbrn2"]
+
+[ext_resource type="Script" uid="uid://dxtychaocdos2" path="res://Scripts/falling_platform.gd" id="1_3bb5w"]
+[ext_resource type="Texture2D" uid="uid://d3omrsfmxu6j1" path="res://Asset/BasicTerrain.png" id="1_iq02c"]
+
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_3bb5w"]
+texture = ExtResource("1_iq02c")
+0:0/0 = 0
+1:0/0 = 0
+2:0/0 = 0
+3:0/0 = 0
+4:0/0 = 0
+5:0/0 = 0
+7:0/0 = 0
+0:1/0 = 0
+1:1/0 = 0
+2:1/0 = 0
+3:1/0 = 0
+4:1/0 = 0
+5:1/0 = 0
+6:1/0 = 0
+7:1/0 = 0
+0:2/0 = 0
+1:2/0 = 0
+2:2/0 = 0
+3:2/0 = 0
+4:2/0 = 0
+5:2/0 = 0
+6:2/0 = 0
+7:2/0 = 0
+
+[sub_resource type="TileSet" id="TileSet_xn6a8"]
+sources/0 = SubResource("TileSetAtlasSource_3bb5w")
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_xn6a8"]
+size = Vector2(48, 15)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_mtckn"]
+size = Vector2(48, 20)
+
+[node name="FallingPlatform" type="StaticBody2D" unique_id=555497175]
+collision_mask = 18
+script = ExtResource("1_3bb5w")
+
+[node name="TileMapLayer" type="TileMapLayer" parent="." unique_id=94134294]
+tile_map_data = PackedByteArray(0, 0, 254, 255, 255, 255, 0, 0, 1, 0, 0, 0, 0, 0, 255, 255, 255, 255, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 255, 255, 0, 0, 1, 0, 0, 0, 0, 0)
+tile_set = SubResource("TileSet_xn6a8")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1325943760]
+position = Vector2(-8, -8)
+shape = SubResource("RectangleShape2D_xn6a8")
+
+[node name="Detector" type="Area2D" parent="." unique_id=589711097]
+collision_mask = 16
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Detector" unique_id=1292869885]
+position = Vector2(-8, -24)
+shape = SubResource("RectangleShape2D_mtckn")
+debug_color = Color(0.9538885, 0.1598025, 0.3763967, 0.41960785)
+
+[node name="Drop_timer" type="Timer" parent="." unique_id=896748946]
+wait_time = 1.5

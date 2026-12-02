@@ -3,6 +3,22 @@
 [ext_resource type="Texture2D" uid="uid://cpgufbj7tg8ch" path="res://Asset/free-sampler-sheet.png" id="1_chady"]
 [ext_resource type="Script" uid="uid://cslyj580xm64h" path="res://Scripts/follower.gd" id="1_opepj"]
 
+[sub_resource type="AtlasTexture" id="AtlasTexture_rv287"]
+atlas = ExtResource("1_chady")
+region = Rect2(48, 48, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_rqpl3"]
+atlas = ExtResource("1_chady")
+region = Rect2(64, 48, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_huln7"]
+atlas = ExtResource("1_chady")
+region = Rect2(80, 48, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ughv5"]
+atlas = ExtResource("1_chady")
+region = Rect2(96, 48, 16, 16)
+
 [sub_resource type="AtlasTexture" id="AtlasTexture_opepj"]
 atlas = ExtResource("1_chady")
 region = Rect2(112, 32, 16, 16)
@@ -21,6 +37,23 @@ region = Rect2(32, 48, 16, 16)
 
 [sub_resource type="SpriteFrames" id="SpriteFrames_xn6a8"]
 animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_rv287")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_rqpl3")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_huln7")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ughv5")
+}],
+"loop": 1,
+"name": &"g_idle",
+"speed": 5.0
+}, {
 "frames": [{
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_opepj")
@@ -47,7 +80,7 @@ script = ExtResource("1_opepj")
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1681865560]
 sprite_frames = SubResource("SpriteFrames_xn6a8")
-animation = &"idle"
+animation = &"g_idle"
 
 [node name="Area2D" type="Area2D" parent="." unique_id=519522355]
 collision_layer = 32
