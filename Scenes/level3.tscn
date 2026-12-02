@@ -13,6 +13,7 @@
 [ext_resource type="PackedScene" uid="uid://diqj2vtfq8ajw" path="res://Scenes/exit_door.tscn" id="8_ca0bt"]
 [ext_resource type="Shader" uid="uid://dr35a4kogqiac" path="res://Shaders/unified_look.gdshader" id="10_vn2uo"]
 [ext_resource type="PackedScene" uid="uid://ednvc42bw3ey" path="res://Scenes/win.tscn" id="11_vn7r1"]
+[ext_resource type="Texture2D" uid="uid://4nlpywjxxlso" path="res://Asset/0.png" id="13_fpsp3"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_bo1nx"]
 texture = ExtResource("2_ng020")
@@ -193,7 +194,18 @@ position = Vector2(395, -175)
 next_level = ExtResource("11_vn7r1")
 
 [node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=1009798372]
-layer = 5
+layer = -1
+
+[node name="TextureRect" type="TextureRect" parent="CanvasLayer" unique_id=1498385489]
+z_index = -2
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("13_fpsp3")
+expand_mode = 1
+stretch_mode = 5
 
 [node name="ColorRect" type="ColorRect" parent="CanvasLayer" unique_id=605126525]
 material = SubResource("ShaderMaterial_mtqcm")

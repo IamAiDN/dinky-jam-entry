@@ -7,6 +7,7 @@
 [ext_resource type="PackedScene" uid="uid://ctm8y50rmvxhm" path="res://Scenes/enemy_slime.tscn" id="3_8gbba"]
 [ext_resource type="PackedScene" uid="uid://3yb4d870h2w0" path="res://Scenes/crosshair.tscn" id="3_21xkr"]
 [ext_resource type="AudioStream" uid="uid://c48mc0mfehugy" path="res://Asset/Level1.wav" id="3_hptm8"]
+[ext_resource type="Texture2D" uid="uid://4nlpywjxxlso" path="res://Asset/0.png" id="4_6iyac"]
 [ext_resource type="PackedScene" uid="uid://bfbh8f5t43o0s" path="res://Scenes/cage.tscn" id="6_21xkr"]
 [ext_resource type="PackedScene" uid="uid://diqj2vtfq8ajw" path="res://Scenes/exit_door.tscn" id="8_344ge"]
 [ext_resource type="PackedScene" uid="uid://csymswxhi02rm" path="res://Scenes/level2.tscn" id="9_ynf5e"]
@@ -102,6 +103,28 @@ layer = 10
 [node name="Crosshair" parent="UI Stuff" unique_id=391948225 instance=ExtResource("3_21xkr")]
 z_index = 10
 
+[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=148219828]
+layer = -1
+
+[node name="TextureRect" type="TextureRect" parent="CanvasLayer" unique_id=1263327411]
+z_index = -2
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("4_6iyac")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="ColorRect" type="ColorRect" parent="CanvasLayer" unique_id=984228610]
+material = SubResource("ShaderMaterial_xn6a8")
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
 [node name="Player" parent="." unique_id=345641648 instance=ExtResource("1_bo1nx")]
 position = Vector2(0, -14)
 
@@ -151,14 +174,3 @@ position = Vector2(889, 16)
 z_index = -1
 position = Vector2(1234, 50)
 next_level = ExtResource("9_ynf5e")
-
-[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=148219828]
-layer = 5
-
-[node name="ColorRect" type="ColorRect" parent="CanvasLayer" unique_id=984228610]
-material = SubResource("ShaderMaterial_xn6a8")
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-grow_horizontal = 2
-grow_vertical = 2
