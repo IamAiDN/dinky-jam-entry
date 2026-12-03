@@ -3,6 +3,7 @@
 This game is my submission into the [Dinky Jam](https://itch.io/jam/dinkyjam)
 
 Suck up slimes, collect their ghosts behind you, then fire one at a cage to free the trapped lil' guys inside. Free them all and the exit opens.
+Made for DinkyJam's "collective" theme.
 
 - 3 Short levels, Totals about 5 minutes of gameplay (top tier i know)
 - Keyboard and Mouse Input
