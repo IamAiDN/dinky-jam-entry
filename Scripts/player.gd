@@ -182,10 +182,6 @@ func _on_hit_box_area_entered(area: Area2D) -> void:
 		return
 		
 	var enemy := area.get_parent()
-	
-	if enemy.is_in_group("enemy"):
-		print("suck_timer=", enemy.suck_timer)
-	
 	if enemy.is_in_group("enemy") and enemy.suck_timer <= 0.0:
 		lives -= 1
 		Sfx.play(hurt_sound)

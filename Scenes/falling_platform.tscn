@@ -60,3 +60,4 @@ debug_color = Color(0.9538885, 0.1598025, 0.3763967, 0.41960785)
 
 [node name="Drop_timer" type="Timer" parent="." unique_id=896748946]
 wait_time = 0.7
+one_shot = true

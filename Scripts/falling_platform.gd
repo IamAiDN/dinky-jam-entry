@@ -31,6 +31,7 @@ func _on_detector_body_entered(body: Node2D) -> void:
 	_rumble()
 
 func _on_drop_timer_timeout() -> void:
+	drop_timer.stop()
 	falling = true
 	var tween := create_tween()
 	tween.set_process_mode(Tween.TWEEN_PROCESS_PHYSICS)
